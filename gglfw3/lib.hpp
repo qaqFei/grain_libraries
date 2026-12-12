@@ -1,4 +1,12 @@
+#ifdef _WIN32
+    #define GLFW_EXPOSE_NATIVE_WIN32
+#endif
+
 #include <gglfw3/glfw3.h>
+
+#ifdef _WIN32
+    #include <gglfw3/glfw3native.h>
+#endif
 
 namespace gglfw3 {
     using gsp::gsp;
@@ -176,6 +184,13 @@ namespace gglfw3 {
             hint(GLFW_DECORATED, GLFW_FALSE);
             return this;
         }
+
+        #ifdef _WIN32
+            HWND getHwnd() {
+                checkWindow(true);
+                return glfwGetWin32Window(window);
+            }
+        #endif
 
         ~Window() {
             if (window) {
